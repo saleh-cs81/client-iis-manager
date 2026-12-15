@@ -90,11 +90,17 @@ Namespace UI
             Dim lblValidation As New Label With {.Text = "Validation:", .Location = New Point(LabelX, 164), .AutoSize = True}
             cboValidation = New ComboBox With {.Location = New Point(FieldX, 161), .Width = 130,
                                                .DropDownStyle = ComboBoxStyle.DropDownList}
-            cboValidation.Items.AddRange(New Object() {"filesystem", "selfhosting"})
+            cboValidation.Items.AddRange(New Object() {"selfhosting", "filesystem"})
+            ' selfhosting is the default in standalone mode (no web server required).
+            ' filesystem requires --webroot and an existing web server on port 80.
             cboValidation.SelectedIndex = 0
             tips.SetToolTip(cboValidation,
-                "filesystem — win-acme places a temporary file in the site's web root (easiest)." & vbCrLf &
-                "selfhosting — win-acme listens on port 80 itself (no web server needed on port 80).")
+                "selfhosting — win-acme opens port 80 itself to answer the Let's Encrypt challenge." & vbCrLf &
+                "  Use this when there is no existing web server on port 80." & vbCrLf &
+                "  Port 80 must be reachable from the internet." & vbCrLf & vbCrLf &
+                "filesystem — win-acme writes a temporary file into the web root of a running site." & vbCrLf &
+                "  Use this only when a web server is already serving the domain on port 80." & vbCrLf &
+                "  Requires the web server's root folder path.")
 
             chkStaging = New CheckBox With {
                 .Text = "Staging (test run — untrusted cert)",
