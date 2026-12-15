@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# Local settings written at run time
+# (%ProgramData%\FtpAccountManager\settings.ini lives outside the repo, but keep
+#  any stray copy out of version control too)
+settings.ini

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 4.7.2, not 4.8: the target server is Windows Server 2019 (build 17763), which ships
+         4.7.2 and cannot install 4.8.1. Nothing here needs an API newer than 4.7.2. -->
+    <TargetFramework>net472</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>ClientIisManager</AssemblyName>
+    <RootNamespace>FtpAccountManager</RootNamespace>
+    <MyType>Empty</MyType>
+    <StartupObject>FtpAccountManager.Program</StartupObject>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Must stay 64-bit on 64-bit Windows: a 32-bit process gets WOW64 file-system
+         redirection on %windir%\system32\inetsrv and cannot talk to IIS properly. -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+    <AssemblyTitle>Client IIS Manager</AssemblyTitle>
+    <Product>Client IIS Manager</Product>
+    <Version>2.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.Administration" Version="11.1.0" />
+  </ItemGroup>
+
+</Project>
