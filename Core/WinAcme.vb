@@ -41,6 +41,8 @@ Namespace Core
     ''' </summary>
     Public NotInheritable Class WinAcme
 
+        ''' <summary>Subfolder name next to the app's own exe where wacs.exe is bundled.</summary>
+        Public Const BundledSubfolder As String = "wacs"
         Public Const DefaultInstallFolder As String = "C:\wac"
         Public Const ExecutableName As String = "wacs.exe"
 
@@ -62,10 +64,14 @@ Namespace Core
 
 #Region "Locating wacs.exe"
 
-        ''' <summary>Remembered path, the default install folder, or empty if neither exists.</summary>
+        ''' <summary>Remembered path, the bundled subfolder, the default install folder, or empty.</summary>
         Public Shared Function FindExecutable() As String
             Dim remembered = AppSettings.Read(AppSettings.WinAcmePathKey, Nothing)
             If Not String.IsNullOrEmpty(remembered) AndAlso File.Exists(remembered) Then Return remembered
+
+            ' wacs\wacs.exe next to the running exe (bundled distribution)
+            Dim bundled = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, BundledSubfolder, ExecutableName)
+            If File.Exists(bundled) Then Return bundled
 
             Dim standard = Path.Combine(DefaultInstallFolder, ExecutableName)
             If File.Exists(standard) Then Return standard

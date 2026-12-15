@@ -12,3 +12,13 @@ obj/
 # (%ProgramData%\FtpAccountManager\settings.ini lives outside the repo, but keep
 #  any stray copy out of version control too)
 settings.ini
+
+# win-acme binaries — too large for git; keep the folder structure via .gitkeep.
+# Download win-acme v2.4.x (x64 pluggable) from https://www.win-acme.com and
+# extract its contents into the wacs\ folder before building.
+wacs/*.exe
+wacs/*.dat
+wacs/*.json
+wacs/*.xml
+wacs/*.txt
+wacs/Scripts/

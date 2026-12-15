@@ -36,4 +36,11 @@
     <PackageReference Include="Microsoft.Web.Administration" Version="11.1.0" />
   </ItemGroup>
 
+  <!-- Copy the wacs\ subfolder to the build output automatically.
+       Put wacs.exe and its companion files inside the project's wacs\ folder
+       and they ship alongside ClientIisManager.exe with no manual steps. -->
+  <ItemGroup>
+    <None Include="wacs\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
